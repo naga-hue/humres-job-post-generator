@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Recruitment Job Post Generator</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="brand-strip">
+        <img id="brandStripLogo" src="/assets/humres-logo-trimmed.png" alt="Selected brand" />
+        <div>
+          <h1>Recruitment Job Post Generator</h1>
+          <p id="brandStripSubtitle">Humres Technical Recruitment Ltd</p>
+        </div>
+      </header>
+
+      <nav class="stepper" aria-label="Workflow steps">
+        <button type="button" data-step-target="brand" aria-current="step">1. Entity</button>
+        <button type="button" data-step-target="brief">2. Brief</button>
+        <button type="button" data-step-target="media">3. Background</button>
+        <button type="button" data-step-target="design">4. Design</button>
+      </nav>
+
+      <section class="workspace">
+        <div class="stage">
+          <section class="step-panel" data-step="brand">
+            <div class="section-header">
+              <h2>Choose entity</h2>
+              <span id="brandStatus">Ready</span>
+            </div>
+
+            <div id="brandCards" class="brand-cards"></div>
+
+            <div class="button-row panel-actions">
+              <button type="button" id="brandNext" class="primary">Continue</button>
+            </div>
+          </section>
+
+          <section class="step-panel" data-step="brief" hidden>
+            <div class="section-header">
+              <h2>Paste or record the role</h2>
+              <span id="status" aria-live="polite">Ready</span>
+            </div>
+
+            <div class="input-stack">
+              <label>
+                Post type
+                <select id="postType" name="postType">
+                  <option>Job advert</option>
+                  <option>Contract role</option>
+                  <option>Permanent role</option>
+                  <option>Executive search role</option>
+                </select>
+              </label>
+
+              <label>
+                Raw role brief
+                <textarea
+                  id="rawBrief"
+                  rows="14"
+                  placeholder="Paste the full role description here, or record an audio instruction. The AI will extract job title, sector, location, salary, bullets, recruiter details, captions, and image search terms."
+                ></textarea>
+              </label>
+
+              <div class="audio-input">
+                <div>
+                  <strong>Audio input</strong>
+                  <span id="audioStatus">Ready</span>
+                </div>
+                <div class="button-row">
+                  <button type="button" id="startRecording">Record</button>
+                  <button type="button" id="stopRecording" disabled>Stop</button>
+                </div>
+                <audio id="audioPreview" controls hidden></audio>
+              </div>
+
+              <div class="button-row panel-actions">
+                <button type="button" id="processBrief" class="primary">AI fill advert fields</button>
+                <button type="button" id="briefToMedia">Continue to backgrounds</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="step-panel" data-step="media" hidden>
+            <div class="section-header">
+              <h2>Choose background</h2>
+              <span id="mediaStatus" aria-live="polite">Ready</span>
+            </div>
+
+            <div class="media-toolbar">
+              <label>
+                Sector image search
+                <input id="reviewImageQuery" placeholder="commercial flooring installation interior fit out materials" />
+              </label>
+              <div class="button-row">
+                <input id="uploadBackgroundInput" type="file" accept="image/png,image/jpeg,image/webp" hidden />
+                <button type="button" id="uploadBackgroundButton">Upload background image</button>
+                <button type="button" id="refreshBackgrounds" class="primary">Search different images</button>
+                <button type="button" id="generateAiBackgrounds">Regenerate 2 AI backgrounds</button>
+                <button type="button" id="clearPhoto">Use graphic background only</button>
+              </div>
+            </div>
+
+            <div id="backgroundGrid" class="background-grid" aria-live="polite"></div>
+
+            <div class="button-row panel-actions">
+              <button type="button" id="mediaBack">Back</button>
+              <button type="button" id="mediaNext" class="primary">Continue to designs</button>
+            </div>
+          </section>
+
+          <section class="step-panel" data-step="design" hidden>
+            <div class="section-header">
+              <h2>Choose design</h2>
+              <span id="designStatus">Ready</span>
+            </div>
+
+            <div id="templateGrid" class="template-grid"></div>
+
+            <div class="caption-panel">
+              <h3>Caption options</h3>
+              <div id="captionOptions" class="caption-options"></div>
+            </div>
+
+            <div class="button-row panel-actions">
+              <button type="button" id="designBack">Back</button>
+              <button type="button" id="copyCaption">Copy caption</button>
+              <button type="button" id="downloadSelected">Download PNG</button>
+              <button type="button" id="shareLinkedIn" class="primary">Share on LinkedIn</button>
+            </div>
+          </section>
+        </div>
+
+        <aside class="panel review-panel" id="reviewPanel" hidden>
+          <div class="section-header">
+            <h2>Advert fields</h2>
+            <span>Editable</span>
+          </div>
+
+          <div class="review-grid">
+            <label>
+              Job title
+              <input id="reviewJobTitle" />
+            </label>
+            <label>
+              Sector / trade
+              <input id="reviewJobSector" />
+            </label>
+            <label>
+              Location
+              <input id="reviewLocation" />
+            </label>
+            <label>
+              Salary range
+              <input id="reviewSalaryRange" />
+            </label>
+            <label class="span-2">
+              Short description
+              <textarea id="reviewShortDescription" rows="3"></textarea>
+            </label>
+            <label class="span-2">
+              Role bullet points
+              <textarea id="reviewRoleBullets" rows="4"></textarea>
+            </label>
+            <label class="span-2">
+              Why consider this role?
+              <textarea id="reviewWhyConsider" rows="3"></textarea>
+            </label>
+            <label>
+              Recruiter name
+              <input id="reviewRecruiterName" />
+            </label>
+            <label>
+              Recruiter phone
+              <input id="reviewRecruiterPhone" value="0203 640 8989" />
+            </label>
+            <label class="span-2">
+              Recruiter email
+              <input id="reviewRecruiterEmail" type="email" />
+            </label>
+            <label class="span-2">
+              SEO / meta keywords
+              <textarea id="reviewSeoKeywords" rows="3" placeholder="flooring estimator, London jobs, technical recruitment"></textarea>
+            </label>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <dialog id="missingDialog" class="missing-dialog">
+      <form method="dialog" id="missingForm">
+        <h2>Missing details</h2>
+        <p>Please add the fields the AI could not confidently find.</p>
+        <div id="missingFields" class="missing-fields"></div>
+        <div class="button-row panel-actions">
+          <button type="button" id="cancelMissing">Stay on brief</button>
+          <button type="submit" class="primary">Use these details</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="/js/app.js" type="module"></script>
+  </body>
+</html>
